@@ -1,0 +1,60 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "swarm-mcp",
+  "version": "1.0.0",
+  "description": "Simulate multi-agent debates to predict winning content angles for SEO keywords. 25 AI personas propose, critique, and vote on content approaches.",
+  "author": {
+    "name": "Greg Bessoni"
+  },
+  "display_name": "Content Angle Swarm",
+  "long_description": "Feed any keyword into this tool and 25 AI personas — each with distinct demographics, expertise, and biases — will debate and vote on the best content angle. Returns ranked angles with engagement scores (0-100), audience segment analysis, and suggested content structure. Runs in ~60-90 seconds for ~$0.03 per simulation via OpenRouter.",
+  "license": "MIT",
+  "keywords": ["seo", "content-strategy", "ai-agents", "swarm", "keyword-research", "content-angles"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "OPENROUTER_API_KEY": "${user_config.openrouterApiKey}",
+        "SWARM_AGENT_MODEL": "${user_config.agentModel}",
+        "SWARM_ORCHESTRATOR_MODEL": "${user_config.orchestratorModel}"
+      }
+    }
+  },
+  "user_config": {
+    "openrouterApiKey": {
+      "type": "string",
+      "title": "OpenRouter API Key",
+      "description": "Your OpenRouter API key. Get one at https://openrouter.ai/keys",
+      "sensitive": true,
+      "required": true
+    },
+    "agentModel": {
+      "type": "string",
+      "title": "Agent Model",
+      "description": "Model for individual agent responses (fast & cheap). Default: anthropic/claude-3.5-haiku",
+      "required": false
+    },
+    "orchestratorModel": {
+      "type": "string",
+      "title": "Orchestrator Model",
+      "description": "Model for persona generation and result aggregation (smarter). Default: anthropic/claude-sonnet-4-20250514",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20"
+    }
+  },
+  "tools": [
+    {
+      "name": "simulate_content_angle",
+      "description": "Simulate a multi-agent debate to predict winning content angles for an SEO keyword"
+    }
+  ]
+}

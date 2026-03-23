@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "swarm-mcp": {
+      "command": "node",
+      "args": ["./server/index.js"],
+      "env": {
+        "OPENROUTER_API_KEY": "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"
+      }
+    }
+  }
+}
