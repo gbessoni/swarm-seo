@@ -1,7 +1,7 @@
 {
-  "name": "swarm-mcp",
+  "name": "swarm-seo",
   "version": "1.0.0",
-  "description": "MCP server that simulates AI agent debates to predict winning content angles for SEO keywords",
+  "description": "15 AI personas debate and vote on the winning content angle for any SEO keyword",
   "type": "module",
   "scripts": {
     "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=server/index.js --banner:js=\"import{createRequire}from'module';const require=createRequire(import.meta.url);\"",

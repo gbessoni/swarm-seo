@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
   "manifest_version": "0.4",
-  "name": "swarm-mcp",
+  "name": "swarm-seo",
   "version": "1.0.0",
   "description": "Simulate multi-agent debates to predict winning content angles for SEO keywords. 25 AI personas propose, critique, and vote on content approaches.",
   "author": {
